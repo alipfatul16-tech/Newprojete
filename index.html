@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JB AL STORE - Top Up Game Termurah</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff;padding-bottom:90px}
+.top{background:linear-gradient(90deg,#ff1e3c,#ff6a00);padding:14px;text-align:center;position:sticky;top:0;z-index:20}
+.top b{font-size:22px}.top span{font-size:12px;display:block;opacity:.9}
+.search{margin:14px;background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:10px;display:flex;gap:8px}
+.search input{flex:1;background:transparent;border:0;color:#fff;outline:none;font-size:14px}
+.promo{margin:0 14px;background:linear-gradient(135deg,#ff1e3c,#7c00ff);border-radius:16px;padding:16px}
+.promo b{font-size:18px}.promo p{font-size:12px;margin:4px 0}.promo span{background:#fff;color:#000;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:bold}
+.tabs{display:flex;gap:8px;margin:14px;overflow-x:auto}
+.tabs button{white-space:nowrap;padding:9px 16px;border-radius:20px;border:1px solid #333;background:#1a1a1a;color:#fff;cursor:pointer}
+.tabs button.on{background:#ff1e3c;border-color:#ff1e3c}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 14px}
+.game{background:#141414;border:1px solid #222;border-radius:14px;padding:14px;text-align:center;cursor:pointer}
+.game.on{border-color:#ff1e3c;background:#2a0a12}
+.game div{font-size:28px}.game b{font-size:12px;display:block;margin-top:6px}.game small{color:#4ade80;font-size:10px}
+.form{margin:14px;background:#141414;border:1px solid #222;border-radius:16px;padding:16px}
+.form h3{margin:0 0 12px}.form input,.form select{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#1e1e1e;color:#fff;margin-bottom:10px;outline:none;font-size:14px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px}
+.item{background:#141414;border:2px solid #222;border-radius:14px;padding:14px;text-align:center;cursor:pointer;position:relative}
+.item.aktif{border-color:#ff1e3c;background:#2a0a12}
+.item .dm{font-size:24px}.item b{font-size:14px;display:block;margin:6px 0 2px}.item span{color:#4ade80;font-weight:bold;font-size:13px}.item small{color:#888;font-size:11px;display:block}.item i{position:absolute;top:-8px;right:-4px;background:#ffcc00;color:#000;font-size:9px;padding:3px 6px;border-radius:8px;font-style:normal;font-weight:bold}
+.qrisBox{text-align:center;background:#fff;color:#000;border-radius:16px;padding:16px;margin:14px}
+.qrisBox img{width:100%;max-width:280px;border-radius:12px}
+.pay{padding:12px;border-radius:12px;background:#1e1e1e;margin-bottom:8px;display:flex;justify-content:space-between;cursor:pointer;border:2px solid #333}
+.pay.on{border-color:#25D366}
+.testi{margin:14px;background:#141414;border-radius:16px;padding:16px}.testi p{font-size:13px;color:#aaa}
+.bayar{position:fixed;bottom:0;left:0;right:0;background:#141414;border-top:1px solid #222;padding:12px}
+.btn{width:100%;background:#25D366;border:0;color:#fff;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+.nickBox{display:none;background:#1e3a1e;border:1px solid #22c55e;padding:12px;border-radius:10px;margin-bottom:10px}
+.badge{background:#ff1e3c;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px}
+.orderCard{background:#1e1e1e;border:1px solid #22c55e;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.6}
+</style></head><body>
+<div class="top"><b>🔥 JB AL STORE</b><span>Top Up Game • Pulsa All Operator • Voucher • Cepat • Aman</span></div>
+<div class="search">🔍 <input id="cari" placeholder="Cari game / pulsa... contoh: Tri, Indosat, FF" oninput="cariGame()"></div>
+<div class="promo"><span>FLASH SALE 🔥</span><br><b>DISKON 10% SEMUA DIAMOND FF!</b><p>Kode: JBAL10 • Proses 1-5 Menit • Buka 08.00 - 23.00 WIB</p><span>⏰ Berakhir 23.59 WIB</span></div>
+<div class="tabs"><button class="on" onclick="filterCat('all',this)">Semua</button><button onclick="filterCat('game',this)">🎮 Game</button><button onclick="filterCat('pulsa',this)">📱 Pulsa & Data</button><button onclick="filterCat('voucher',this)">🎟️ Voucher</button></div>
+<div class="grid" id="gameGrid">
+<div class="game on" data-cat="game" onclick="pilihGame('Free Fire',this)"><div>🔥</div><b>Free Fire</b><small>★ 4.9 • 12rb terjual</small></div>
+<div class="game" data-cat="game" onclick="pilihGame('Mobile Legends',this)"><div>⚔️</div><b>Mobile Legends</b><small>★ 4.9 • 8rb terjual</small></div>
+<div class="game" data-cat="game" onclick="pilihGame('PUBG Mobile',this)"><div>🔫</div><b>PUBG Mobile</b><small>★ 4.8</small></div>
+<div class="game" data-cat="game" onclick="pilihGame('Honor of Kings',this)"><div>👑</div><b>Honor of Kings</b><small>★ 4.8</small></div>
+<div class="game" data-cat="game" onclick="pilihGame('Genshin Impact',this)"><div>✨</div><b>Genshin</b><small>★ 4.9</small></div>
+<div class="game" data-cat="game" onclick="pilihGame('Valorant',this)"><div>🎯</div><b>Valorant</b><small>★ 4.8</small></div>
+<div class="game" data-cat="game" onclick="pilihGame('Roblox',this)"><div>🧱</div><b>Roblox</b><small>★ 4.9</small></div>
+<div class="game" data-cat="game" onclick="pilihGame('Higgs Domino',this)"><div>🃏</div><b>Higgs Domino</b><small>★ 4.7</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Pulsa Telkomsel',this)"><div>🔴</div><b>Pulsa Telkomsel</b><small>Simpati / AS</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Pulsa Indosat',this)"><div>🟡</div><b>Pulsa Indosat</b><small>IM3 / Mentari</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Pulsa Tri',this)"><div>🟣</div><b>Pulsa Tri (3)</b><small>Tri / 3</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Pulsa XL',this)"><div>🔵</div><b>Pulsa XL</b><small>XL</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Pulsa Axis',this)"><div>🟣</div><b>Pulsa Axis</b><small>Axis</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Pulsa Smartfren',this)"><div>🔴</div><b>Pulsa Smartfren</b><small>Smartfren</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Pulsa by.U',this)"><div>⚪</div><b>Pulsa by.U</b><small>by.U</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Paket Data Telkomsel',this)"><div>📶</div><b>Data Telkomsel</b><small>Internet</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Paket Data Indosat',this)"><div>📶</div><b>Data Indosat</b><small>Internet</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Paket Data Tri',this)"><div>📶</div><b>Data Tri</b><small>Internet</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Paket Data XL',this)"><div>📶</div><b>Data XL</b><small>Internet</small></div>
+<div class="game" data-cat="pulsa" onclick="pilihGame('Paket Data Smartfren',this)"><div>📶</div><b>Data Smartfren</b><small>Unlimited</small></div>
+<div class="game" data-cat="voucher" onclick="pilihGame('Voucher Google Play',this)"><div>🎟️</div><b>Google Play</b><small>Voucher</small></div>
+<div class="game" data-cat="voucher" onclick="pilihGame('Voucher Steam',this)"><div>🎮</div><b>Steam Wallet</b><small>Voucher</small></div>
+</div>
+<div class="form"><h3>1. ID Game / No HP <span class="badge">CEK OTOMATIS</span></h3>
+<input id="idgame" placeholder="ID Game / No HP (0815xxxx / ID FF)" oninput="cekNick()">
+<div class="nickBox" id="nickBox"><span style="font-size:12px;color:#aaa">Nickname:</span><br><b id="nickAuto" style="font-size:18px;color:#4ade80">-</b> <span id="loadingNick" style="font-size:12px;color:#facc15;display:none">Mengecek...</span></div>
+<input id="nick" placeholder="Nickname otomatis muncul (kalo pulsa, isi nama)" style="background:#222;color:#4ade80;font-weight:bold">
+<input id="server" placeholder="Server / Zone ID (Khusus ML: isi 1234)" style="display:none">
+</div>
+<div class="form"><h3>2. Pilih Nominal - <span id="gameName">Free Fire</span></h3></div>
+<div class="list" id="nominalList"></div>
+<div class="form"><h3>3. Bayar QRIS</h3><p style="font-size:13px;color:#aaa;margin:0">Scan QR, ketik nominal sesuai harga.</p></div>
+<div class="qrisBox"><h3 style="margin:0">JB AL STORE</h3><p style="font-size:12px;color:#666;margin:4px 0">NMID: ID1026640968909</p>
+<img src="qris_fix.jpg" alt="QRIS JB AL STORE">
+<p style="font-size:13px">Nominal: <b id="nominalTxt">Pilih Nominal Dulu</b><br>GoPay • DANA • OVO • BCA • Mandiri • BRI</p></div>
+<div class="form"><h3>4. Pilih Pembayaran</h3>
+<div class="pay on" onclick="pilihPay('QRIS - All Payment',this)"><span>📷 QRIS - All Payment</span><b>⚡ Instan</b></div>
+<div class="pay" onclick="pilihPay('DANA - 081554626091',this)"><span>💙 DANA</span><b>081554626091</b></div>
+<div class="pay" onclick="pilihPay('GoPay - 081554626091',this)"><span>💚 GoPay</span><b>081554626091</b></div>
+<div class="pay" onclick="pilihPay('OVO - 081554626091',this)"><span>💜 OVO</span><b>081554626091</b></div>
+</div>
+<div class="form"><h3>🔎 Lacak Pesanan</h3><input id="lacakId" placeholder="Masukkan ID Game / No HP yang lu order"><button onclick="lacak()" style="width:100%;padding:12px;border-radius:10px;border:0;background:#25D366;color:#fff;font-weight:bold">CEK STATUS ASLI</button><div id="lacakHasil"></div></div>
+<div class="form"><h3>📦 Riwayat Order Lu</h3><div id="riwayat"></div><button onclick="hapusRiwayat()" style="padding:8px 12px;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff">Hapus Riwayat</button></div>
+<div class="bayar"><button class="btn" onclick="orderWA()">🟢 BAYAR & KIRIM BUKTI VIA WA - <span id="totalTxt">Pilih Nominal Dulu</span></button></div>
+<script>
+let game='Free Fire', produk='', harga='', pay='QRIS - All Payment', timerCek;
+const data={
+'Free Fire':[['70 Diamond','Rp 10.000',''],['140 Diamond','Rp 19.000','PALING LARIS'],['210 Diamond','Rp 28.000',''],['355 Diamond','Rp 48.000',''],['720 Diamond','Rp 95.000','HEMAT'],['1450 Diamond','Rp 190.000','']],
+'Mobile Legends':[['86 Diamond','Rp 20.000',''],['172 Diamond','Rp 40.000',''],['257 Diamond','Rp 60.000','PALING LARIS'],['514 Diamond','Rp 115.000',''],['706 Diamond','Rp 155.000','']],
+'PUBG Mobile':[['60 UC','Rp 15.000',''],['325 UC','Rp 75.000',''],['660 UC','Rp 150.000','PALING LARIS'],['1800 UC','Rp 390.000','']],
+'Honor of Kings':[['80 Token','Rp 15.000',''],['240 Token','Rp 45.000',''],['400 Token','Rp 75.000','']],
+'Genshin Impact':[['60 Genesis','Rp 15.000',''],['330 Genesis','Rp 75.000',''],['1090 Genesis','Rp 240.000','']],
+'Valorant':[['125 VP','Rp 15.000',''],['420 VP','Rp 45.000',''],['875 VP','Rp 90.000','']],
+'Roblox':[['80 Robux','Rp 15.000',''],['400 Robux','Rp 70.000',''],['800 Robux','Rp 135.000','']],
+'Higgs Domino':[['60M Koin','Rp 10.000',''],['200M Koin','Rp 30.000',''],['400M Koin','Rp 55.000','']],
+'Pulsa Telkomsel':[['Pulsa 5.000','Rp 6.500',''],['Pulsa 10.000','Rp 11.500',''],['Pulsa 25.000','Rp 26.500',''],['Pulsa 50.000','Rp 51.500','PALING LARIS'],['Pulsa 100.000','Rp 101.500','']],
+'Pulsa Indosat':[['Pulsa 5.000','Rp 6.500',''],['Pulsa 10.000','Rp 11.500',''],['Pulsa 25.000','Rp 26.500',''],['Pulsa 50.000','Rp 51.500','PALING LARIS'],['Pulsa 100.000','Rp 101.500','']],
+'Pulsa Tri':[['Pulsa 5.000','Rp 6.500',''],['Pulsa 10.000','Rp 11.500',''],['Pulsa 20.000','Rp 21.500',''],['Pulsa 30.000','Rp 31.500',''],['Pulsa 50.000','Rp 51.500','PALING LARIS'],['Pulsa 100.000','Rp 101.500','']],
+'Pulsa XL':[['Pulsa 5.000','Rp 6.500',''],['Pulsa 10.000','Rp 11.500',''],['Pulsa 25.000','Rp 26.500',''],['Pulsa 50.000','Rp 51.500','']],
+'Pulsa Axis':[['Pulsa 5.000','Rp 6.500',''],['Pulsa 10.000','Rp 11.500',''],['Pulsa 25.000','Rp 26.500',''],['Pulsa 50.000','Rp 51.500','']],
+'Pulsa Smartfren':[['Pulsa 5.000','Rp 6.500',''],['Pulsa 10.000','Rp 11.500',''],['Pulsa 25.000','Rp 26.500',''],['Pulsa 50.000','Rp 51.500','']],
+'Pulsa by.U':[['Pulsa 10.000','Rp 11.500',''],['Pulsa 25.000','Rp 26.500',''],['Pulsa 50.000','Rp 51.500','']],
+'Paket Data Telkomsel':[['Kuota 3GB 30 Hari','Rp 25.000',''],['Kuota 10GB 30 Hari','Rp 45.000','PALING LARIS'],['Kuota 25GB 30 Hari','Rp 75.000','']],
+'Paket Data Indosat':[['Kuota 3GB 30 Hari','Rp 22.000',''],['Kuota 10GB 30 Hari','Rp 42.000','PALING LARIS'],['Kuota 25GB 30 Hari','Rp 70.000','']],
+'Paket Data Tri':[['Kuota 3GB 30 Hari','Rp 20.000',''],['Kuota 10GB 30 Hari','Rp 38.000','PALING LARIS'],['Kuota 25GB 30 Hari','Rp 65.000','']],
+'Paket Data XL':[['Kuota 3GB 30 Hari','Rp 24.000',''],['Kuota 10GB 30 Hari','Rp 44.000',''],['Kuota 25GB 30 Hari','Rp 72.000','']],
+'Paket Data Smartfren':[['Unlimited 1 Hari','Rp 10.000',''],['Unlimited 7 Hari','Rp 35.000','PALING LARIS'],['Unlimited 30 Hari','Rp 80.000','']],
+'Voucher Google Play':[['Voucher 15rb','Rp 16.000',''],['Voucher 50rb','Rp 51.000',''],['Voucher 100rb','Rp 102.000','']],
+'Voucher Steam':[['Steam 60rb','Rp 62.000',''],['Steam 120rb','Rp 122.000','']]
+};
+function getOrders(){try{return JSON.parse(localStorage.getItem('jbal_orders')||'[]')}catch(e){return[]}}
+function saveOrders(o){localStorage.setItem('jbal_orders',JSON.stringify(o))}
+function tampilRiwayat(){let o=getOrders();let box=document.getElementById('riwayat');if(!o.length){box.innerHTML='<p style="color:#888;font-size:13px">Belum ada order.</p>';return;}box.innerHTML=o.slice().reverse().map(x=>'<div class="orderCard">📦 '+x.game+' - '+x.produk+'<br>🎮 '+x.id+' • 👤 '+x.nick+'<br>💰 '+x.harga+' • 💳 '+x.pay+'<br>📅 '+x.tanggal+'<br>📌 Status: <b style="color:#4ade80">'+x.status+'</b></div>').join('')}
+function render(){let box=document.getElementById('nominalList');box.innerHTML='';(data[game]||[]).forEach(([n,h,tag])=>{let d=document.createElement('div');d.className='item';d.innerHTML=(tag?'<i>'+tag+'</i>':'')+'<div class="dm">💎</div><b>'+n+'</b><span>'+h+'</span>';d.onclick=()=>{document.querySelectorAll('.item').forEach(i=>i.classList.remove('aktif'));d.classList.add('aktif');produk=n;harga=h;document.getElementById('totalTxt').innerText=n+' - '+h;document.getElementById('nominalTxt').innerText=h;};box.appendChild(d);});}
+function pilihGame(g,el){game=g;document.querySelectorAll('.game').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('gameName').innerText=g;document.getElementById('server').style.display=(g=='Mobile Legends'?'block':'none');render();}
+function filterCat(c,el){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.querySelectorAll('.game').forEach(g=>{g.style.display=(c=='all'||g.dataset.cat==c)?'block':'none';});}
+function cariGame(){let q=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('.game').forEach(g=>{g.style.display=g.innerText.toLowerCase().includes(q)?'block':'none';});}
+function pilihPay(n,el){pay=n;document.querySelectorAll('.pay').forEach(p=>p.classList.remove('on'));el.classList.add('on');}
+function cekNick(){let id=document.getElementById('idgame').value;if(game.includes('Pulsa')||game.includes('Paket Data')||game.includes('by.U')){document.getElementById('nickBox').style.display='none';return;}if(id.length<5){document.getElementById('nickBox').style.display='none';return;}document.getElementById('nickBox').style.display='block';document.getElementById('loadingNick').style.display='inline';document.getElementById('nickAuto').innerText='Mengecek...';clearTimeout(timerCek);timerCek=setTimeout(async()=>{try{let url=game=='Mobile Legends'?'https://api.isan.eu.org/nickname/ml?id='+id+'&zone='+document.getElementById('server').value:'https://api.isan.eu.org/nickname/ff?id='+id;let res=await fetch(url);let d=await res.json();if(d&&d.name){document.getElementById('nickAuto').innerText='✅ '+d.name;document.getElementById('nick').value=d.name;document.getElementById('loadingNick').style.display='none';}else throw new Error('nf');}catch(e){document.getElementById('nickAuto').innerText='ID tidak ditemukan, isi manual';document.getElementById('loadingNick').style.display='none';document.getElementById('nick').readOnly=false;}},800);}
+function lacak(){let id=document.getElementById('lacakId').value.trim();if(!id){alert('Isi ID / No HP dulu!');return;}let o=getOrders();let found=o.filter(x=>x.id==id);let box=document.getElementById('lacakHasil');if(!found.length){box.innerHTML='<div class="orderCard" style="border-color:#ff1e3c">❌ Gak ketemu order untuk <b>'+id+'</b><br>Belum pernah order pake ID ini.</div>';return;}box.innerHTML=found.slice().reverse().map(x=>'<div class="orderCard">✅ KETEMU!<br>🎮 '+x.game+' - '+x.produk+'<br>💰 '+x.harga+'<br>📅 '+x.tanggal+'<br>📌 Status: <b style="color:#4ade80">'+x.status+'</b></div>').join('')}
+function hapusRiwayat(){if(confirm('Hapus semua riwayat?')){localStorage.removeItem('jbal_orders');tampilRiwayat();}}
+function orderWA(){let id=document.getElementById('idgame').value;let nick=document.getElementById('nick').value;if(!id){alert('Isi dulu ID / No HP!');return;}if(!nick){nick='-';}if(!produk){alert('Pilih dulu nominalnya!');return;}let order={game:game,produk:produk,harga:harga,id:id,nick:nick,pay:pay,tanggal:new Date().toLocaleString('id-ID'),status:'Menunggu Konfirmasi Admin - Kirim Bukti ke WA'};let o=getOrders();o.push(order);saveOrders(o);tampilRiwayat();let pesan='Halo JB AL STORE! Saya sudah bayar via QRIS:%0A%0A🎮 Game: '+game+'%0A💎 Produk: '+produk+' ('+harga+')%0A🎮 ID / No HP: '+id+'%0A👤 Nick / Nama: '+nick+'%0A💳 Bayar via: '+pay+'%0A%0AIni bukti transfer-nya ya!';window.open('https://wa.me/6281554626091?text='+pesan,'_blank');}
+render();tampilRiwayat();
+</script></body></html>
